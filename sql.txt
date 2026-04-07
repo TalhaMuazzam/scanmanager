@@ -1,0 +1,78 @@
+
+USE alembico
+CREATE TABLE tblDocuments (
+    Document_id INT IDENTITY(1,1) PRIMARY KEY,
+    PatientId INT NOT NULL,
+    DocumentQueue_id INT NOT NULL,
+
+    documentName VARCHAR(255) NOT NULL,
+    Document_Type VARCHAR(100) NOT NULL,
+    ReportDate DATE NULL,
+
+    ReferringMD VARCHAR(150) NULL,
+    SourceHospitalName VARCHAR(200) NULL,
+    SourceHospitalAddress VARCHAR(300) NULL,
+
+    PatientName VARCHAR(150) NULL,
+    PatientDOB DATE NULL,
+    PatientAddress VARCHAR(300) NULL,
+    Gender VARCHAR(20) NULL,
+    HealthCardNo VARCHAR(50) NULL,
+
+    AccessionNumber VARCHAR(100) NULL,
+    PatientMD VARCHAR(150) NULL,
+    Priority VARCHAR(50) DEFAULT 'Routine',
+
+    Arrival_timestamp DATETIME DEFAULT GETDATE(),
+    Finalized_timestamp DATETIME NULL,
+    finalizedBy VARCHAR(150) NULL,
+
+    Pdf_scanned VARCHAR(500) NULL,
+    Duplicate_document_id INT NULL,
+    actionTakenId INT NULL,
+
+    Is_edited BIT DEFAULT 0,
+    Form_id INT NULL,
+    updated_manually BIT DEFAULT 0,
+
+    status VARCHAR(50) DEFAULT 'Completed',
+
+    CONSTRAINT FK_Documents_Patient
+        FOREIGN KEY (PatientId)
+        REFERENCES tblPatients(PatientId),
+
+    CONSTRAINT FK_Documents_Queue
+        FOREIGN KEY (DocumentQueue_id)
+        REFERENCES tblDocumentInQueue(DocumentQueue_id)
+);
+
+USE alembico
+CREATE TABLE tblDocumentInQueue (
+    DocumentQueue_id INT IDENTITY(1,1) PRIMARY KEY,
+    ArrivalinQueue_timestamp DATETIME DEFAULT GETDATE(),
+    Finalized_timestamp DATETIME NULL,
+    Pdf_scanned VARCHAR(500) NULL,
+    Duplicate_document_id INT NULL,
+    Form_id INT NULL,
+    updated_manually BIT DEFAULT 0,
+
+    documentName VARCHAR(255) NOT NULL,
+    Document_Type VARCHAR(100) NULL,
+    ReportDate DATE NULL,
+
+    ReferringMD VARCHAR(150) NULL,
+    SourceHospitalName VARCHAR(200) NULL,
+    SourceHospitalAddress VARCHAR(300) NULL,
+
+    PatientName VARCHAR(150) NULL,
+    PatientDOB DATE NULL,
+    PatientAddress VARCHAR(300) NULL,
+    Gender VARCHAR(20) NULL,
+    HealthCardNo VARCHAR(50) NULL,
+
+    AccessionNumber VARCHAR(100) NULL,
+    PatientMD VARCHAR(150) NULL,
+    Priority VARCHAR(50) DEFAULT 'Routine',
+
+    status VARCHAR(50) DEFAULT 'Pending',
+);

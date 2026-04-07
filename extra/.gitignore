@@ -1,0 +1,56 @@
+# Node modules and dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*.local
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Uploads and temp files
+# Keep uploads but not content
+uploads/*
+!uploads/.gitkeep
+completed/*
+!completed/.gitkeep
+downloads/
+downloaded_pdfs/
+
+# Database and cache
+*.db
+extraction_queue.db
+.cache/
+
+# Backups
+*.backup
+server.js.backup
+
+# Test files (organize if needed)
+test_email*.js
+
+# Old/unused files
+AIReferral.py
+AIReport.py
+EMAIL_SETUP.md
+sql.txt
+
+# Distribution
+dist/
+build/

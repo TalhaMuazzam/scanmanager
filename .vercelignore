@@ -1,0 +1,14 @@
+node_modules
+.venv
+uploads
+downloaded_pdfs
+results
+results_app
+completed
+__pycache__
+*.pyc
+.env
+server.js
+server.js.backup
+*.db
+*.sqlite

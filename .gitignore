@@ -1,0 +1,26 @@
+.vercel
+
+# Dependencies
+node_modules/
+
+# Python env/cache
+.venv/
+__pycache__/
+*.pyc
+
+# Environment/secrets
+.env
+
+# Generated/runtime data
+uploads/
+downloaded_pdfs/
+completed/
+results/
+results_app/
+downloads/
+extraction_data/
+*.db
+*.sqlite
+
+# Local clones/temp
+scanmanager/

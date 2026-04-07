@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-controls">
+      <div style="margin-left: auto; display: flex; align-items: center; gap: 15px;">
+        <span id="staffNameDisplay" style="color: #666; font-size: 14px;"></span>
+        <button id="logoutBtn" class="btn-folder" style="margin: 0; cursor: pointer; background: #f0f0f0; border: 1px solid #ddd; padding: 8px 16px; border-radius: 4px; font-size: 14px;">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- LEFT PANEL: QUEUE -->
+    <section id="queuePanel" class="panel queue-panel">
+      <!-- Section 1: Queue -->
+      <div class="queue-section" data-section="queue">
+        <button class="section-header" type="button" onclick="toggleSection('queue')">
+          <span class="section-arrow">▼</span>
+          <span class="section-title">Queue</span>
+          <span id="queueCount" class="queue-badge">0</span>
+        </button>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+
+      <!-- Section 2: Draft/For Review -->
+      <div class="queue-section" data-section="review">
+        <button class="section-header" type="button" onclick="toggleSection('review')">
+          <span class="section-arrow">▼</span>
+          <span class="section-title">Draft/For Review</span>
+          <span id="reviewCount" class="queue-badge">0</span>
+        </button>
+        <div id="reviewList" class="queue-list"></div>
+      </div>
+
+      <!-- Section 3: Finished/Submitted -->
+      <div class="queue-section" data-section="finished">
+        <button class="section-header" type="button" onclick="toggleSection('finished')">
+          <span class="section-arrow">▼</span>
+          <span class="section-title">Finished/Submitted</span>
+          <span id="finishedCount" class="queue-badge">0</span>
+        </button>
+        <div id="finishedList" class="queue-list"></div>
+      </div>
+    </section>
+
+    <!-- CENTER PANEL: PDF VIEWER -->
+    <section id="viewerPanel" class="panel viewer-panel">
+      <div class="panel-header">
+        <h2 id="fileTitle">No PDF loaded</h2>
+        <div class="viewer-controls">
+          <button id="zoomOutBtn" class="btn-small" type="button">-</button>
+          <span id="zoomValue" class="page-info">135%</span>
+          <button id="zoomResetBtn" class="btn-small" type="button">Reset</button>
+          <button id="zoomInBtn" class="btn-small" type="button">+</button>
+        </div>
+        <span id="pageInfo" class="page-info"></span>
+      </div>
+      <div id="pdfContainer" class="pdf-container">
+        <canvas id="pdfCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: EXTRACTED DATA & VALIDATION -->
+    <section id="validationPanel" class="panel validation-panel">
+      <div class="panel-header data-header">
+        
+        <div class="patient-id-section">
+          
+          <input id="patientIdDisplay" type="text" disabled />
+        </div>
+        <div class="top-icon-actions">
+          <button id="searchPatientBtn" class="icon-square" title="Search Match">Match Patient</button>
+          <button id="createPatientBtn" class="icon-square" title="Create Patient">Quick Create</button>
+        </div>
+      </div>
+
+      <div id="jsonWarning" class="warning hidden">⚠️ No JSON found for this PDF</div>
+
+      <div id="matchResultsContainer" class="match-results hidden">
+        <div id="patientTable" class="patient-table"></div>
+      </div>
+
+      <!-- Extracted Attributes -->
+      <div class="attributes-section">
+        <h3>Attributes</h3>
+        <div id="attributes" class="attributes-list"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button id=\"markReviewedBtn\" class=\"btn-secondary\">Confirm</button>
+      </div>
+      </div>
+
+      <!-- Create Patient Form -->
+      <div id="createFormContainer" class="create-form hidden">
+        <h3>Create New Patient</h3>
+        <form id="createPatientForm"></form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for Confirmation -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modalTitle">Confirm</h3>
+      <p id="modalMessage"></p>
+      <div class="modal-buttons">
+        <button id="modalConfirmBtn" class="btn-primary">Confirm</button>
+        <button id="modalCancelBtn" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';</script>
+  <script src="app.js"></script>
+</body>
+</html>
